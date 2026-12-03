@@ -205,7 +205,7 @@ function openSettings() {
     { label: 'Zavřít', act: () => {} }
   ], l => {
     l.appendChild(el('p', '', 'Načtený katalog: ' + S.catInfo));
-    l.appendChild(el('p', '', 'Adresa online katalogu (catalog.json). Prázdné = katalog vestavěný v aplikaci.'));
+    l.appendChild(el('p', '', 'Adresa online katalogu (catalog.json). Prázdné = výchozí adresa; když není dostupná, použije se katalog vestavěný v aplikaci.'));
     const inp = el('input', 'f'); inp.id = 'catUrl'; inp.type = 'url'; inp.placeholder = 'https://…/catalog.json'; inp.value = NATIVE ? Native.getCatalogUrl() : ''; l.appendChild(inp);
     if (!NATIVE) l.appendChild(el('p', '', 'Náhled v prohlížeči – adresu lze uložit jen v nainstalované aplikaci.'));
   });

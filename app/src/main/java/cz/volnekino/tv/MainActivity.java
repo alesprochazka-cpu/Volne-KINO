@@ -71,7 +71,8 @@ public class MainActivity extends Activity {
     }
 
     private String catalogUrl() {
-        return prefs.getString("catalogUrl", BuildConfig.CATALOG_URL);
+        String u = prefs.getString("catalogUrl", "");
+        return u.isEmpty() ? BuildConfig.CATALOG_URL : u;   // prázdné nastavení = výchozí adresa
     }
 
     private WebResourceResponse asset(String path) throws Exception {

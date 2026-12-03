@@ -472,5 +472,335 @@
 ]
 ],
 "min": 60
+},
+{
+"channel": "FilmRise Movies",
+"operator": "FilmRise",
+"type": "film",
+"lang": "en",
+"country": "USA",
+"playlists": [
+[
+"Horor",
+"PLYCGB2FR2jUptGuh7VJGqj0cXsHRm29As"
+],
+[
+"Dobrodružný",
+"PLYCGB2FR2jUpZewMIgBI48xhvhosT1O4t"
+],
+[
+"Thriller",
+"PLYCGB2FR2jUqqglZxAw-zVzu2CeRTZ_kv"
+],
+[
+"Drama",
+"PLYCGB2FR2jUqoSuF58hjipaDIgAav84UM"
+],
+[
+"Komedie",
+"PLYCGB2FR2jUoTPLYDjh-f3C7G37PYXUcI"
+]
+],
+"min": 60
+},
+{
+"channel": "Indie Rights Movies",
+"operator": "Indie Rights",
+"type": "film",
+"lang": "en",
+"country": "USA",
+"playlists": [
+[
+"Thriller",
+"PLrVEDBgZUunlKvU74FYovX6eAPTzYAEZm"
+],
+[
+"Drama",
+"PLrVEDBgZUunnBumLa-iM2__-QPry-mC8c"
+],
+[
+"Drama",
+"PLrVEDBgZUunmqzQC5B4IutR-xoZJwe-T_"
+]
+],
+"min": 60
+},
+{
+"channel": "Belarusfilm",
+"operator": "Belarusfilm",
+"type": "film",
+"lang": "ru",
+"country": "Bělorusko",
+"playlists": [
+[
+"Válečný",
+"PLIQku9U_opv3mS45B7Au1E2ronGa8DQiR"
+],
+[
+"Drama",
+"PLIQku9U_opv0ZCmq8HlujW6JZ6QYrTC_o"
+],
+[
+"Drama",
+"PLIQku9U_opv1b0Xb70AwTHdUg38Ll_4xH"
+]
+],
+"min": 60
+},
+{
+"channel": "RVISION – Sverdlovské studio",
+"operator": "RVISION",
+"type": "film",
+"lang": "ru",
+"country": "Sovětský svaz / Rusko",
+"playlists": [
+[
+"Romantický",
+"PL_yE_No2ii_uJxHeBzmw6wEZKTtICpj8m"
+],
+[
+"Drama",
+"PL_yE_No2ii_sHEQysxWCs1nr5r4RetYaO"
+],
+[
+"Drama",
+"PL_yE_No2ii_usZXADgID01ME-SXxebvry"
+]
+],
+"min": 60
+},
+{
+"channel": "RVISION – sovětské filmy",
+"operator": "RVISION",
+"type": "film",
+"lang": "ru",
+"country": "Sovětský svaz / Rusko",
+"playlists": [
+[
+"Komedie",
+"PL1kQvaCXYUhP_T3XSVV6FqSoI00mGtIVJ"
+],
+[
+"Romantický",
+"PL1kQvaCXYUhNl65Ei8cbHXBrlOv5T1jvC"
+],
+[
+"Drama",
+"PL1kQvaCXYUhPUtqdwo_qK6VdR6s3E8lKW"
+]
+],
+"min": 60
+},
+{
+"channel": "Goldmines",
+"operator": "Goldmines Telefilms",
+"type": "film",
+"lang": "hi",
+"country": "Indie",
+"playlists": [
+[
+"Dobrodružný",
+"PLvdrEOxqEIXw-BUJuBjv9PhTYpEJ-7bey"
+],
+[
+"Dobrodružný",
+"UUyoXW-Dse7fURq30EWl_CUA"
+]
+],
+"min": 90
+},
+{
+"channel": "Ultra Movie Parlour",
+"operator": "Ultra Media & Entertainment",
+"type": "film",
+"lang": "hi",
+"country": "Indie",
+"playlists": [
+[
+"Drama",
+"PLVeGq8yvmEoYQVl7F3wQ0zz0sBVZPQ1QT"
+],
+[
+"Drama",
+"PLVeGq8yvmEoZzlcvNTTLSY-yiD8Zn-NVx"
+],
+[
+"Drama",
+"UUYauDsl-rswjQGpA0_-Z9Pw"
+]
+],
+"min": 90
+},
+{
+"channel": "Pen Movies",
+"operator": "Pen India",
+"type": "film",
+"lang": "hi",
+"country": "Indie",
+"playlists": [
+[
+"Dobrodružný",
+"PLHpoBgAAgIwSbuD1qEq90A8eoKW5wexuu"
+],
+[
+"Drama",
+"UU3ar28GS6o1p0m_wabfk2zw"
+]
+],
+"min": 90
+},
+{
+"channel": "China Movie Channel",
+"operator": "CCTV-6",
+"type": "film",
+"lang": "zh",
+"country": "Čína",
+"playlists": [
+[
+"Dobrodružný",
+"PLApLNDK8e9uo"
+],
+[
+"Drama",
+"PLceDDCHsowYs"
+],
+[
+"Drama",
+"PLG32ipsI4CdM"
+],
+[
+"Válečný",
+"PLSyuJLM8uqBb-vKXU8AWRhcSs3LVX7f1k"
+],
+[
+"Historický",
+"PLDSS3mzKuBI4"
+]
+],
+"min": 60,
+"subs": [
+"en"
+]
+},
+{
+"channel": "iQIYI Movie Theater",
+"operator": "iQIYI",
+"type": "film",
+"lang": "zh",
+"country": "Čína",
+"playlists": [
+[
+"Drama",
+"PLMjsTGJ0oUISIg5iU4dkJABxovOAQBIMT"
+],
+[
+"Dobrodružný",
+"PLSj3qvdgkLuk"
+]
+],
+"min": 60,
+"subs": [
+"en"
+]
+},
+{
+"channel": "YOUKU Movie",
+"operator": "Youku",
+"type": "film",
+"lang": "zh",
+"country": "Čína",
+"playlists": [
+[
+"Drama",
+"PL07moR0yi8ajI53_XTFXRx7Xk3UmdOlGw"
+],
+[
+"Drama",
+"PL07moR0yi8ajXjVZRAf-g0aBAJp4iGKP7"
+]
+],
+"min": 60
+},
+{
+"channel": "Popcornflix",
+"operator": "Popcornflix",
+"type": "film",
+"lang": "en",
+"country": "USA",
+"playlists": [
+[
+"Drama",
+"PLsZQnDqnebk5_Fet216jHO0j7st2CU9Ue"
+],
+[
+"Thriller",
+"PLsZQnDqnebk44tr0LK7JGRqKBhxoAV8g0"
+],
+[
+"Drama",
+"UUVFYikepF-avelvuIaQ_lHA"
+]
+],
+"min": 60
+},
+{
+"channel": "Maverick Movies",
+"operator": "Maverick Entertainment",
+"type": "film",
+"lang": "en",
+"country": "USA",
+"playlists": [
+[
+"Drama",
+"PLDySQNnzfMCqoBxquMEhCOi0GUEB1RbCf"
+]
+],
+"min": 60
+},
+{
+"channel": "MovieSphere",
+"operator": "MovieSphere",
+"type": "film",
+"lang": "en",
+"country": "USA",
+"playlists": [
+[
+"Drama",
+"UUXSbCZCU50ijqaYTYe1AAtQ"
+]
+],
+"min": 60
+},
+{
+"channel": "Erler Film",
+"operator": "Erler Film",
+"type": "film",
+"lang": "tr",
+"country": "Turecko",
+"playlists": [
+[
+"Drama",
+"PLNv00hexs8Zfqlzn9l6dRFGsk80h2dHrR"
+],
+[
+"Drama",
+"PLNv00hexs8Zdl9DjKO8x6SThx4QHIZTjw"
+]
+],
+"min": 60
+},
+{
+"channel": "Arzu Film",
+"operator": "Arzu Film",
+"type": "film",
+"lang": "tr",
+"country": "Turecko",
+"playlists": [
+[
+"Komedie",
+"PL5l-XgoliGoTfIh6glt0SBQT-S4qDNTiU"
+]
+],
+"min": 60
 }
 ]

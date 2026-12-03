@@ -5,7 +5,7 @@ const PORT = 47811;                       // pevný port = stálé úložiště 
 const DEFAULT_CATALOG_URL = 'https://raw.githubusercontent.com/alesprochazka-cpu/Volne-KINO/main/catalog.json';           // výchozí adresa online katalogu; prázdná = vestavěný katalog
 const cfgFile = () => path.join(app.getPath('userData'), 'config.json');
 const cfg = () => { try { return JSON.parse(fs.readFileSync(cfgFile(), 'utf8')); } catch (e) { return {}; } };
-const catalogUrl = () => { const c = cfg(); return typeof c.catalogUrl === 'string' ? c.catalogUrl : DEFAULT_CATALOG_URL; };
+const catalogUrl = () => { const c = cfg(); return c.catalogUrl || DEFAULT_CATALOG_URL; };
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 if (!app.requestSingleInstanceLock()) app.quit();
 let win, blocker = null;
