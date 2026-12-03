@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'cz.volnekino.tv'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'cz.volnekino.tv'
+        minSdk 23
+        targetSdk 35
+        versionCode 3
+        versionName '1.2'
+        // Výchozí adresa online katalogu; prázdná = použije se katalog vestavěný v APK. Lze změnit i v Nastavení aplikace.
+        buildConfigField 'String', 'CATALOG_URL', '"https://raw.githubusercontent.com/alesprochazka-cpu/Volne-KINO/main/catalog.json"'
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            storeFile rootProject.file('volnekino.keystore')
+            storePassword 'volnekino'
+            keyAlias 'volnekino'
+            keyPassword 'volnekino'
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}

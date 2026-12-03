@@ -1,0 +1,476 @@
+[
+{
+"channel": "Filmová klasika",
+"operator": "Národní filmový archiv",
+"type": "film",
+"lang": "cs",
+"country": "Česko",
+"playlists": [
+[
+"Drama",
+"PLUplz1FMTxAHAdnSIA2LksFTikM8X-SIn"
+],
+[
+"Komedie",
+"PLUplz1FMTxAHtErr2QbfW-CYzInC-Uoyg"
+],
+[
+"Dětský film",
+"PLUplz1FMTxAFehqoxJe07p9EracgrddiO"
+],
+[
+"Krimi",
+"PLI3pBVyfZTvI"
+],
+[
+"Nová vlna",
+"PLUplz1FMTxAFjQz9XOvKuW82qmx3KJlYT"
+],
+[
+"Historický film",
+"PLUplz1FMTxAH1RgppJo0vCzuDaakOPjHD"
+],
+[
+"Dětský film",
+"PLUplz1FMTxAHL_3NiMwzjP_TepxhiCMjq"
+],
+[
+"Hudební film",
+"PLUplz1FMTxAHbtFcTc9Sgk4-J5I7unOax"
+],
+[
+"Životopisný film",
+"PLUplz1FMTxAEIcnucCVLpX_hg-H19wDGO"
+],
+[
+"Povídkový film",
+"PLUplz1FMTxAFxgBHJN17VoRp2ik0vPrG5"
+],
+[
+"Film noir",
+"PLUplz1FMTxAHXWspzToHDqJAfWWfyGHUZ"
+],
+[
+"Romantický film",
+"PLUplz1FMTxAHIb46CyyzO12EdmHafjNzY"
+],
+[
+"Satira",
+"PLUplz1FMTxAFCux242xOVMhwDCYVkn1Rm"
+],
+[
+"Sci-fi a horor",
+"PLUplz1FMTxAFuQQJY-0Kp64nHYshfA-HZ"
+],
+[
+"Drama",
+"PLUplz1FMTxAEZQtqPA9jCS1ddJdRZ0HT7"
+],
+[
+"Válečný film",
+"PLUplz1FMTxAFED6xYamXxoDUYzubw0nws"
+],
+[
+"Krimi",
+"PLUplz1FMTxAFRUHGREcvWNEtw8wfg6fmp"
+],
+[
+"Němý film",
+"PLUplz1FMTxAGhBC4NSkItuBp3uNcLZvZB"
+],
+[
+"Drama",
+"PLUplz1FMTxAHOkp3gIqE-0g3X1OnwK3-h"
+],
+[
+"__ensub",
+"PLUplz1FMTxAHi-h2NS6bfQbW1m2TXj2ff"
+],
+[
+"Drama",
+"UUvHPiBVqqGABv4iRhVBSEiA"
+]
+],
+"min": 40
+},
+{
+"channel": "Národní filmový archiv",
+"operator": "Národní filmový archiv",
+"type": "film",
+"lang": "cs",
+"country": "Česko",
+"playlists": [
+[
+"Drama",
+"PLCvUgDACuTOBfk1Vll4sGkRw3cSIprifH"
+]
+],
+"min": 40
+},
+{
+"channel": "Dokumenty České televize",
+"operator": "Česká televize",
+"type": "dokument",
+"lang": "cs",
+"country": "Česko",
+"playlists": [
+[
+"Zóna zájmu",
+"PL8hk7jzDUFlDVrxdTUYBnskewTnQemBc6"
+],
+[
+"Všechno, co nebudu",
+"PL8hk7jzDUFlBQGatdI_5Tpkj9yLP-Ax8M"
+],
+[
+"Status: samota",
+"PL8hk7jzDUFlB3tESVbcFiexgqy0d8h287"
+],
+[
+"Dokumenty ČT",
+"UU7yXEWDQJF56FdtsyII4OmA"
+]
+],
+"min": 20
+},
+{
+"channel": "DW Documentary",
+"operator": "Deutsche Welle",
+"type": "dokument",
+"lang": "en",
+"country": "Německo",
+"playlists": [
+[
+"Kriminalita a korupce",
+"PLovlAKbQVz6D3nqwNV7XmIAJBlZ_6OmYw"
+],
+[
+"Klima",
+"PLovlAKbQVz6BufA7Y-gmoYIVQsGxQH0iH"
+],
+[
+"Cestování vlakem",
+"PLovlAKbQVz6DoWH3TuN06TWGA5VTbZ6nR"
+],
+[
+"Společnost",
+"PLovlAKbQVz6ADQRs-01GJxfY-phAbHCmo"
+],
+[
+"Historie",
+"PLovlAKbQVz6ALEUpkLQMB7KuU1qPPU9SI"
+]
+],
+"min": 20
+},
+{
+"channel": "Korean Classic Film",
+"operator": "Korean Film Archive",
+"type": "film",
+"lang": "ko",
+"subs": [
+"en"
+],
+"country": "Jižní Korea",
+"playlists": [
+[
+"Drama",
+"UUvH6u_Qzn5RQdz9W198umDw"
+]
+],
+"min": 60
+},
+{
+"channel": "Mosfilm",
+"operator": "Mosfilm",
+"type": "film",
+"lang": "ru",
+"subs": [
+"en"
+],
+"country": "Sovětský svaz / Rusko",
+"playlists": [
+[
+"Drama",
+"PL7EqAsBxqGggrcgR5EkZmWtLydBdTS6hF"
+]
+],
+"min": 50
+},
+{
+"channel": "Free Documentary",
+"operator": "Quintus Studios",
+"type": "dokument",
+"lang": "en",
+"country": "Německo",
+"playlists": [
+[
+"Příroda",
+"PLLgqOez346ZNDWpR6-4rJ2NpX-ch6V4bJ"
+],
+[
+"Příroda",
+"PLLgqOez346ZM7G5AZpv3buz58gnysnGX4"
+],
+[
+"Technika",
+"PLLgqOez346ZMjDiNjU-2px5xIkotJ5fNP"
+],
+[
+"Lidé a kultury",
+"PLLgqOez346ZOm3oWHNGXHaZjukMffkMzw"
+]
+],
+"min": 30
+},
+{
+"channel": "Real Stories",
+"operator": "Little Dot Studios",
+"type": "dokument",
+"lang": "en",
+"country": "Velká Británie",
+"playlists": [
+[
+"Kriminalita a korupce",
+"PLKX-YBD4nIPddfYtcRHgbXp1Rz1mlyrJ4"
+]
+],
+"min": 40
+},
+{
+"channel": "Timeline",
+"operator": "Little Dot Studios",
+"type": "dokument",
+"lang": "en",
+"country": "Velká Británie",
+"playlists": [
+[
+"Historie",
+"PLhMDlPcDRBKTptoEyHdlcd2GP_9Mi4hnl"
+]
+],
+"min": 40
+},
+{
+"channel": "Film&Clips",
+"operator": "Minerva Pictures",
+"type": "film",
+"lang": "it",
+"country": "Itálie",
+"playlists": [
+[
+"Drama",
+"PL_ip4tli3pJU-mZBPES5xWZZ3rmKo40jn"
+],
+[
+"Drama",
+"PL8e5finKyITGfUPJYpZYX8y_zzJ7C7x3n"
+],
+[
+"Komedie",
+"PL8e5finKyITH2vwCKrMdI03IpjG5g-7_h"
+],
+[
+"Drama",
+"PL8e5finKyITGaqw2UotruA02xNtT3bUyT"
+]
+],
+"min": 60
+},
+{
+"channel": "Film&Clips in English",
+"operator": "Minerva Pictures",
+"type": "film",
+"lang": "en",
+"country": "Itálie / svět",
+"playlists": [
+[
+"Drama",
+"PL_ip4tli3pJU74mETPsgTtZJXAQYUrLwj"
+],
+[
+"Dobrodružný",
+"PLuCIKrgap64a5BBn66hmRVo8Sv0MrPGQX"
+],
+[
+"Thriller",
+"PLuCIKrgap64bVtg-IX8XKwxIcF5OAyTCz"
+],
+[
+"Drama",
+"PLuCIKrgap64YejR2DLC_Y6QX3a_Ru8KSn"
+],
+[
+"Komedie",
+"PLuCIKrgap64YYRn5F0YsQeXdmVkN_ANEg"
+],
+[
+"Western",
+"PLuCIKrgap64bjIpH_eNq7F4Mf4y9V0DOx"
+]
+],
+"min": 60
+},
+{
+"channel": "Qazaqfilm",
+"operator": "Kazakhfilm",
+"type": "film",
+"lang": "kk",
+"country": "Kazachstán",
+"playlists": [
+[
+"Drama",
+"PLep7U8bAf-bS0g6aRsuDwrwO8VFninlZM"
+],
+[
+"Drama",
+"PLep7U8bAf-bSleFh9PPv-BUswQL36o9b1"
+],
+[
+"Drama",
+"PLep7U8bAf-bQ8qghaWJFRc5laUwqHTkbV"
+]
+],
+"min": 55
+},
+{
+"channel": "Odesa Film Studio",
+"operator": "Odesa Film Studio",
+"type": "film",
+"lang": "ru",
+"country": "Ukrajina",
+"playlists": [
+[
+"Drama",
+"PL3RYZO9qYh_wN554H52DV_AjDXToOH6Oq"
+]
+],
+"min": 60
+},
+{
+"channel": "Kinostudio Gorkého",
+"operator": "Gorky Film Studio",
+"type": "film",
+"lang": "ru",
+"country": "Sovětský svaz / Rusko",
+"playlists": [
+[
+"Drama",
+"PL15_QP8GTSiblYuAga8XRbh_o5_T9b1lB"
+],
+[
+"Drama",
+"PL15_QP8GTSiYb2l8RH8Da-Di54dGp2TET"
+],
+[
+"Drama",
+"PL15_QP8GTSiaBAhxtrLhINXhagbbFkFux"
+]
+],
+"min": 55
+},
+{
+"channel": "Shemaroo Movies",
+"operator": "Shemaroo Entertainment",
+"type": "film",
+"lang": "hi",
+"country": "Indie",
+"playlists": [
+[
+"Drama",
+"PLfT2x_rqm6fwchP9Gqhq1sbYVPeGV2CQ3"
+],
+[
+"Drama",
+"PLfT2x_rqm6fy63_VvZmAEWA3_yFqtKoaF"
+],
+[
+"Romantický",
+"PLfT2x_rqm6fwb-YBASqTHU_Tv6c2niHUR"
+]
+],
+"min": 70
+},
+{
+"channel": "Rajshri",
+"operator": "Rajshri Productions",
+"type": "film",
+"lang": "hi",
+"country": "Indie",
+"playlists": [
+[
+"Drama",
+"UUEKWXRsfUHkan-D_ljU8Asw"
+]
+],
+"min": 90
+},
+{
+"channel": "Grjngo – Western Movies",
+"operator": "Amogo Networx",
+"type": "film",
+"lang": "en",
+"country": "USA",
+"playlists": [
+[
+"Western",
+"PLttOfW_IF8ouCEmxq5zDFJB00VHSdp2lu"
+],
+[
+"Western",
+"PLttOfW_IF8otjT4ynveAON9LA5FbrIkrP"
+]
+],
+"min": 60
+},
+{
+"channel": "Bigtime – Free Movies",
+"operator": "Amogo Networx",
+"type": "film",
+"lang": "en",
+"country": "USA",
+"playlists": [
+[
+"Drama",
+"PLm9l7EEbJuhz0W6hTxTGjRil4LPHP_Djq"
+]
+],
+"min": 60
+},
+{
+"channel": "Artflix – Movie Classics",
+"operator": "Amogo Networx",
+"type": "film",
+"lang": "en",
+"country": "USA",
+"playlists": [
+[
+"Drama",
+"PL8zZFQfLjXuW26rvSbFEHWUsrvo1IvOJ9"
+]
+],
+"min": 60
+},
+{
+"channel": "Shout! Studios",
+"operator": "Shout! Studios",
+"type": "film",
+"lang": "en",
+"country": "USA",
+"playlists": [
+[
+"Dobrodružný",
+"PLBrrfZs-ew7PDeUmZnKLErFZF-_wyeDn4"
+],
+[
+"Komedie",
+"PLBrrfZs-ew7MANz692xM00EUxkUJlHzZr"
+],
+[
+"Drama",
+"PLBrrfZs-ew7Pk7PPMeAEOCcCdW_Lqo3HX"
+]
+],
+"min": 60
+}
+]

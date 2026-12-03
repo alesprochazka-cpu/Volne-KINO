@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Volné kino</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="main" class="layer">
+  <header>
+    <div class="brand">Volné <b>kino</b></div>
+    <nav id="tabs"></nav>
+    <input id="search" class="f" type="search" placeholder="Hledat název, režiséra…" autocomplete="off">
+    <button id="btnSettings" class="f icon" title="Nastavení">⚙</button>
+  </header>
+  <div id="filters"></div>
+  <div id="count"></div>
+  <main id="grid"></main>
+</div>
+<div id="detail" class="layer overlay hidden"></div>
+<div id="player" class="layer hidden">
+  <video id="video" playsinline></video>
+  <div id="ytwrap"><div id="yt"></div></div>
+  <div id="subs"></div>
+  <div id="spinner" class="hidden"></div>
+  <div id="hud">
+    <div id="ptitle"></div>
+    <div id="bar" class="f" tabindex="0"><div id="barBuf"></div><div id="barFill"></div></div>
+    <div id="ptime"></div>
+    <div id="pbtns"></div>
+    <div id="pnote"></div>
+  </div>
+</div>
+<div id="menu" class="layer overlay hidden"></div>
+<div id="toast" class="hidden"></div>
+<script src="app.js"></script>
+</body></html>
