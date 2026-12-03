@@ -9,10 +9,13 @@ const store = {
 };
 const LANG = { kk: 'Kazašsky / rusky', tr: 'Turecky', ru: 'Rusky', pl: 'Polsky', hi: 'Hindsky', ja: 'Japonsky', zh: 'Čínsky', it: 'Italsky', hu: 'Maďarsky', nl: 'Nizozemsky', sv: 'Švédsky', da: 'Dánsky', uk: 'Ukrajinsky', cs: 'Česky', sk: 'Slovensky', en: 'Anglicky', ko: 'Korejsky', es: 'Španělsky', de: 'Německy', fr: 'Francouzsky', silent: 'Němý film', und: 'neuvedeno' };
 const TYPES = [['all', 'Vše'], ['film', 'Filmy'], ['serial', 'Seriály'], ['dokument', 'Dokumenty'], ['kratky', 'Krátké filmy'], ['resume', 'Rozkoukané'], ['fav', 'Oblíbené']];
-const SORTS = [['cz', 'Česky napřed'], ['new', 'Nejnovější'], ['old', 'Nejstarší'], ['az', 'Název A–Z'], ['long', 'Nejdelší']];
+const SORTS = [['new', 'Od nejnovějších'], ['old', 'Od nejstarších'], ['cz', 'Česky napřed'], ['az', 'Název A–Z'], ['long', 'Nejdelší']];
 
 let CAT = [], BYID = {};
-const S = { type: 'all', genre: '', lang: '', country: '', src: '', decade: '', sort: 'cz', q: '' };
+const S = { type: 'all', origin: '', genre: '', lang: '', country: '', len: '', prov: '', src: '', decade: '', sort: 'new', q: '' };
+const FKEYS = ['origin', 'genre', 'lang', 'country', 'len', 'prov', 'src', 'decade'];
+const isCzFilm = i => i.c === 'Česko' || i.c === 'Československo';
+const provName = i => i.src === 'ia' ? 'Internet Archive' : i.prov.replace(/^YouTube – /, '').replace(/ \([^()]*\)$/, '');
 let shown = [], rendered = 0;
 let pos = store.get('pos', {}), fav = store.get('fav', {});
 
@@ -44,6 +47,12 @@ function applyFilters() {
     if (S.lang === 'sub' && !(i.subs || []).length) return false;
     if (S.lang && !['cz', 'czsub', 'sub'].includes(S.lang) && i.lang !== S.lang) return false;
     if (S.country && i.c !== S.country) return false;
+    if (S.origin === 'cz' && !isCzFilm(i)) return false;
+    if (S.origin === 'world' && isCzFilm(i)) return false;
+    if (S.len === 's' && !(i.dur < 60)) return false;
+    if (S.len === 'm' && !(i.dur >= 60 && i.dur <= 100)) return false;
+    if (S.len === 'l' && !(i.dur > 100)) return false;
+    if (S.prov && provName(i) !== S.prov) return false;
     if (S.src === 'free' && i.ads) return false;
     if (S.src === 'yt' && i.src !== 'yt') return false;
     if (S.src === 'hd' && !((i.q || 0) >= 720 || i.src === 'yt')) return false;
@@ -53,7 +62,7 @@ function applyFilters() {
   });
   const by = {
     cz: (x, y) => (isCz(y) - isCz(x)) || ((y.type === 'film') - (x.type === 'film')) || ((y.y || 0) - (x.y || 0)),
-    new: (x, y) => (y.y || 0) - (x.y || 0), old: (x, y) => (x.y || 9999) - (y.y || 9999),
+    new: (x, y) => (y.y || 0) - (x.y || 0) || x.t.localeCompare(y.t, 'cs'), old: (x, y) => (x.y || 9999) - (y.y || 9999),
     az: (x, y) => x.t.localeCompare(y.t, 'cs'), long: (x, y) => (y.dur || 0) - (x.dur || 0)
   };
   if (S.type === 'resume') a.sort((x, y) => (pos[y.id].ts || 0) - (pos[x.id].ts || 0)); else a.sort(by[S.sort]);
@@ -76,12 +85,16 @@ function filterDefs() {
   const genres = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map(g => [g, g + ' (' + cnt[g] + ')']);
   const langs = {}; pool.forEach(i => langs[i.lang] = (langs[i.lang] || 0) + 1);
   const ctr = {}; pool.forEach(i => { if (i.c) ctr[i.c] = (ctr[i.c] || 0) + 1; });
+  const prv = {}; pool.forEach(i => { const n = provName(i); prv[n] = (prv[n] || 0) + 1; });
   const decs = {}; pool.forEach(i => { if (i.y) decs[Math.floor(i.y / 10) * 10] = 1; });
   return [
+    ['origin', 'Původ', [['', 'Vše'], ['cz', 'České a československé'], ['world', 'Zahraniční']]],
     ['genre', 'Žánr', [['', 'Všechny']].concat(genres)],
     ['lang', 'Jazyk', [['', 'Všechny'], ['cz', 'Česky (znění nebo titulky)'], ['czsub', 'S českými titulky'], ['sub', 'S jakýmikoli titulky']]
       .concat(Object.keys(langs).sort((a, b) => langs[b] - langs[a]).map(l => [l, (LANG[l] || l) + ' (' + langs[l] + ')']))],
     ['country', 'Země', [['', 'Všechny']].concat(Object.keys(ctr).sort((a, b) => ctr[b] - ctr[a]).map(c => [c, c + ' (' + ctr[c] + ')']))],
+    ['len', 'Délka', [['', 'Jakákoli'], ['s', 'Do 60 minut'], ['m', '60–100 minut'], ['l', 'Přes 100 minut']]],
+    ['prov', 'Kanál', [['', 'Všechny']].concat(Object.keys(prv).sort((a, b) => prv[b] - prv[a]).map(c => [c, c + ' (' + prv[c] + ')']))],
     ['decade', 'Období', [['', 'Všechna']].concat(Object.keys(decs).sort().reverse().map(d => [d, d + '–' + (+d + 9)]))],
     ['src', 'Zdroj', [['', 'Všechny'], ['free', 'Jen bez reklam (Internet Archive)'], ['yt', 'Oficiální YouTube kanály'], ['hd', 'HD kvalita (720p+ / YouTube)']]],
     ['sort', 'Řazení', SORTS]
@@ -97,9 +110,9 @@ function renderFilters() {
     b.onclick = () => openMenu(label, opts.map(o => ({ label: o[1], on: o[0] === S[key], act: () => { S[key] = o[0]; refresh(); focusSel('#filters [data-key="' + key + '"]'); } })));
     n.appendChild(b);
   });
-  if (S.genre || S.lang || S.country || S.src || S.decade || S.q) {
+  if (FKEYS.some(k => S[k]) || S.q) {
     const r = el('button', 'f chip', '✕ Zrušit filtry');
-    r.onclick = () => { S.genre = S.lang = S.country = S.src = S.decade = S.q = ''; $('#search').value = ''; refresh(); focusFirstCard(); };
+    r.onclick = () => { FKEYS.forEach(k => S[k] = ''); S.q = ''; $('#search').value = ''; refresh(); focusFirstCard(); };
     n.appendChild(r);
   }
 }
@@ -108,7 +121,7 @@ function refresh() {
   $('#count').textContent = shown.length + ' titulů';
   const g = $('#grid'); g.textContent = ''; g.scrollTop = 0; rendered = 0;
   if (!shown.length) g.appendChild(el('div', 'empty', S.type === 'resume' ? 'Zatím nemáte nic rozkoukaného.' : S.type === 'fav' ? 'Zatím nemáte žádné oblíbené tituly.' : 'Tomuto filtru neodpovídá žádný titul.'));
-  renderMore();
+  renderMore(); updateThumb();
 }
 function thumb(i) {
   const t = el('div', 'thumb');
@@ -137,6 +150,42 @@ function renderMore() {
   }
 }
 $('#grid').addEventListener('scroll', e => { const g = e.target; if (g.scrollTop + g.clientHeight > g.scrollHeight - 600) renderMore(); });
+function pageScroll(dir) {   // dir: -1 / +1 = o stránku, -2 = na začátek, +2 = na konec
+  const g = $('#grid');
+  if (dir === 2) { while (rendered < shown.length) renderMore(); g.scrollTop = g.scrollHeight; }
+  else if (dir === -2) g.scrollTop = 0;
+  else { g.scrollTop += dir * g.clientHeight * 0.9; if (g.scrollTop + g.clientHeight > g.scrollHeight - 600) renderMore(); }
+  const r = g.getBoundingClientRect();
+  const c = [...g.querySelectorAll('.card')].find(c => { const b = c.getBoundingClientRect(); return b.top >= r.top - 4 && b.bottom <= r.bottom + 40; });
+  const ae = document.activeElement; if (c && !(ae && ae.closest && ae.closest('#rail'))) c.focus({ preventScroll: true });
+}
+/* vlastní posuvník: poloha podle pořadí titulu v celém seznamu (karty se dokreslují postupně) */
+function updateThumb() {
+  const g = $('#grid'), bar = $('#sbar'), th = $('#sthumb'); if (!bar.clientHeight) return;
+  const cards = g.querySelectorAll('.card'), r = g.getBoundingClientRect(); let idx = 0;
+  for (const c of cards) { if (c.getBoundingClientRect().bottom > r.top) { idx = +c.dataset.idx; break; } }
+  const atEnd = rendered >= shown.length && g.scrollTop + g.clientHeight >= g.scrollHeight - 4;
+  const f = shown.length > 1 ? (atEnd ? 1 : idx / shown.length) : 0;
+  th.style.top = (f * (bar.clientHeight - th.offsetHeight)) + 'px';
+}
+function scrollToFraction(f) {
+  f = Math.max(0, Math.min(1, f));
+  const g = $('#grid'), target = Math.round(f * (shown.length - 1));
+  while (rendered <= target + 20 && rendered < shown.length) renderMore();
+  const c = g.querySelector('.card[data-idx="' + target + '"]'); if (!c) return;
+  g.scrollTop += c.getBoundingClientRect().top - g.getBoundingClientRect().top - 8;
+  if (f >= 1) g.scrollTop = g.scrollHeight;
+  updateThumb();
+}
+(function () {
+  const bar = $('#sbar'); let drag = false;
+  const at = e => { const r = bar.getBoundingClientRect(), th = $('#sthumb').offsetHeight; scrollToFraction((e.clientY - r.top - th / 2) / Math.max(1, r.height - th)); };
+  bar.addEventListener('pointerdown', e => { drag = true; bar.setPointerCapture(e.pointerId); at(e); });
+  bar.addEventListener('pointermove', e => { if (drag) at(e); });
+  bar.addEventListener('pointerup', () => { drag = false; }); bar.addEventListener('pointercancel', () => { drag = false; });
+  $('#grid').addEventListener('scroll', updateThumb); window.addEventListener('resize', updateThumb);
+})();
+[['#pgTop', -2], ['#pgUp', -1], ['#pgDown', 1], ['#pgEnd', 2]].forEach(([id, d]) => $(id).onclick = () => pageScroll(d));
 function focusFirstCard() { const c = $('#grid .card'); (c || $('#tabs .on')).focus(); }
 function focusSel(s) { const e = $(s); if (e) e.focus(); }
 let searchT;
@@ -404,6 +453,7 @@ document.addEventListener('keydown', e => {
       if (!ae || !$('#player').contains(ae)) focusSel('#bPlay'); e.preventDefault(); return;
     }
   }
+  if (layer() === $('#main') && !inInput && ['PageUp', 'PageDown', 'Home', 'End'].includes(k)) { pageScroll({ PageUp: -1, PageDown: 1, Home: -2, End: 2 }[k]); e.preventDefault(); return; }
   if (k === 'Escape' || k === 'GoBack' || k === 'BrowserBack' || (k === 'Backspace' && !inInput)) { if (window.onBack()) e.preventDefault(); return; }
   if (k in DIRS) {
     if (inInput && (k === 'ArrowLeft' || k === 'ArrowRight') && ae.value) return;
@@ -416,7 +466,7 @@ window.onBack = function () {
   if (!$('#menu').classList.contains('hidden')) { closeMenu(); return true; }
   if (!$('#player').classList.contains('hidden')) { closePlayer(); return true; }
   if (!$('#detail').classList.contains('hidden')) { closeDetail(); return true; }
-  if (S.genre || S.lang || S.country || S.src || S.decade || S.q || S.type !== 'all') { S.genre = S.lang = S.country = S.src = S.decade = S.q = ''; S.type = 'all'; $('#search').value = ''; refresh(); focusFirstCard(); return true; }
+  if (FKEYS.some(k => S[k]) || S.q || S.type !== 'all') { FKEYS.forEach(k => S[k] = ''); S.q = ''; S.type = 'all'; $('#search').value = ''; refresh(); focusFirstCard(); return true; }
   return false;
 };
 window.onMediaKey = function (name) { document.dispatchEvent(new KeyboardEvent('keydown', { key: name })); };

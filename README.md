@@ -3,7 +3,7 @@
 Aplikace pro Android TV a telefony (Android 6+): katalog legálně dostupných filmů, dokumentů a krátkých filmů s vlastním přehrávačem.
 
 ## Instalace
-1. Zkopírujte `VolneKino-1.2.apk` na flash disk (nebo ho stáhněte do zařízení).
+1. Zkopírujte `VolneKino-1.3.apk` na flash disk (nebo ho stáhněte do zařízení).
 2. V televizi povolte instalaci z neznámých zdrojů pro správce souborů, kterým APK otevřete.
 3. Otevřete APK a nainstalujte. Aplikace se objeví mezi aplikacemi jako „Volné kino“.
 
@@ -16,6 +16,13 @@ Aplikace si při startu stahuje `catalog.json` z kořene tohoto repozitáře (v�
 `https://raw.githubusercontent.com/alesprochazka-cpu/Volne-KINO/main/catalog.json`.
 Repozitář proto musí být veřejný. Když se stažení nepovede, použije se katalog vestavěný v aplikaci.
 Nové filmy = nahrát do repozitáře nový `catalog.json`; aplikace se nepřeinstalovává. Adresu lze změnit v Nastavení (⚙).
+
+## Aktualizace bez přeinstalace
+- **Filmy:** aplikace při startu stahuje `catalog.json` z kořene repozitáře.
+- **Rozhraní:** aplikace při startu porovná `app/src/main/assets/www/manifest.json` na GitHubu s číslem verze, které má u sebe.
+  Je-li na GitHubu vyšší `v`, stáhne soubory uvedené v manifestu a použije je při příštím spuštění.
+  Po úpravě `index.html`, `app.js` nebo `style.css` proto vždy zvyšte `v` v manifestu.
+- Nové APK / zip je potřeba jen při změně nativní části (`MainActivity.java`, `desktop/*.js`).
 
 ## Windows
 Složka `desktop/` je obal pro Windows (Electron). Před zabalením zkopírujte `app/src/main/assets/www` do `desktop/www`.

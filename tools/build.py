@@ -69,7 +69,11 @@ for v in json.load(open("data/yt_raw.json")):
             t=parts[0]
         else:
             for _ in range(3): t=re.sub(JUNK,"",t)
-        t=re.sub(r"^\[[^\]]*\]\s*","",t); t=re.sub(r"\s*\((?:19|20)\d\d\)\s*","",t) if v["type"]=="film" else t
+        t=re.sub(r"^\[[^\]]*\]\s*","",t)
+        if v["type"]=="film":
+            pre=re.split(r"\s*\((?:19|20)\d\d\)",t)[0].strip()
+            t=pre if len(pre)>1 else re.sub(r"\s*\((?:19|20)\d\d\)\s*"," ",t).strip()
+            t=re.sub(r"(?i)\s*[-–|:]?\s*\b(new released|new release|latest|superhit|blockbuster|south|hindi dubbed|full hd|full hindi)\b.*$","",t).strip() or t
         t=re.sub(r"(?i)\s*[-–|]?\s*\(?(full movie|full film|celý film|cały film|ganzer film|film complet|película completa)\)?\s*$","",t).strip(" |-–")
     if v["type"]=="film":
         raw_t=t

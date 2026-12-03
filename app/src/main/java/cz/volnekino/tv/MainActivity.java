@@ -17,11 +17,17 @@ import android.webkit.WebViewClient;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /** Obal kolem WebView: rozhraní je v assets/www, nativní část řeší klávesy ovladače, online katalog a stahování titulků. */
 public class MainActivity extends Activity {
@@ -35,6 +41,9 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         prefs = getSharedPreferences("volnekino", MODE_PRIVATE);
+        int bundled = bundledVersion(), stored = prefs.getInt("wwwV", 0);
+        useUpdate = stored > bundled;
+        checkForUiUpdate(Math.max(bundled, stored));
         web = new WebView(this);
         web.setBackgroundColor(0xFF0D0F14);
         setContentView(web);
@@ -70,6 +79,66 @@ public class MainActivity extends Activity {
         if (b == null) web.loadUrl(BASE + "index.html"); else web.restoreState(b);
     }
 
+    private boolean useUpdate;
+
+    private int bundledVersion() {
+        try (InputStream in = getAssets().open("www/manifest.json")) {
+            return new JSONObject(new String(readAll(in), "UTF-8")).getInt("v");
+        } catch (Exception e) { return 0; }
+    }
+
+    private static byte[] readAll(InputStream in) throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[16384];
+        int n;
+        while ((n = in.read(buf)) > 0) {
+            out.write(buf, 0, n);
+            if (out.size() > MAX_BYTES) throw new IllegalStateException();
+        }
+        return out.toByteArray();
+    }
+
+    private byte[] download(String url) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(15000);
+        c.setReadTimeout(20000);
+        try (InputStream in = c.getInputStream()) {
+            if (c.getResponseCode() != 200) throw new IllegalStateException();
+            return readAll(in);
+        } finally { c.disconnect(); }
+    }
+
+    /** Na pozadí zjistí, zda je na GitHubu novější rozhraní, a stáhne ho; použije se při příštím spuštění. */
+    private void checkForUiUpdate(final int current) {
+        if (BuildConfig.UPDATE_BASE.isEmpty()) return;
+        new Thread(() -> {
+            try {
+                JSONObject m = new JSONObject(new String(download(BuildConfig.UPDATE_BASE + "manifest.json"), "UTF-8"));
+                int v = m.getInt("v");
+                if (v <= current) return;
+                File tmp = new File(getFilesDir(), "www_tmp"), dst = new File(getFilesDir(), "www");
+                deleteDir(tmp);
+                if (!tmp.mkdirs()) return;
+                JSONArray files = m.getJSONArray("files");
+                for (int i = 0; i < files.length(); i++) {
+                    String name = files.getString(i);
+                    if (!name.matches("[A-Za-z0-9_.-]+")) return;
+                    byte[] data = download(BuildConfig.UPDATE_BASE + name);
+                    if (data.length == 0) return;
+                    try (FileOutputStream o = new FileOutputStream(new File(tmp, name))) { o.write(data); }
+                }
+                deleteDir(dst);
+                if (tmp.renameTo(dst)) prefs.edit().putInt("wwwV", v).apply();
+            } catch (Exception e) { /* bez připojení nebo bez aktualizace: zůstává stávající rozhraní */ }
+        }).start();
+    }
+
+    private static void deleteDir(File d) {
+        File[] fs = d.listFiles();
+        if (fs != null) for (File f : fs) f.delete();
+        d.delete();
+    }
+
     private String catalogUrl() {
         String u = prefs.getString("catalogUrl", "");
         return u.isEmpty() ? BuildConfig.CATALOG_URL : u;   // prázdné nastavení = výchozí adresa
@@ -78,7 +147,9 @@ public class MainActivity extends Activity {
     private WebResourceResponse asset(String path) throws Exception {
         String mime = path.endsWith(".html") ? "text/html" : path.endsWith(".js") ? "application/javascript"
                 : path.endsWith(".css") ? "text/css" : path.endsWith(".json") ? "application/json" : "application/octet-stream";
-        return new WebResourceResponse(mime, "utf-8", getAssets().open(path));
+        File upd = new File(new File(getFilesDir(), "www"), path.substring(4));   // novější rozhraní stažené z GitHubu
+        InputStream in = useUpdate && upd.isFile() ? new FileInputStream(upd) : getAssets().open(path);
+        return new WebResourceResponse(mime, "utf-8", in);
     }
 
     /** Stáhne malý textový soubor (katalog, titulky) přes HTTPS a vrátí ho stránce jako by byl z vlastního původu. */
@@ -131,6 +202,8 @@ public class MainActivity extends Activity {
             case KeyEvent.KEYCODE_MEDIA_REWIND: return "MediaRewind";
             case KeyEvent.KEYCODE_MEDIA_NEXT: return "MediaTrackNext";
             case KeyEvent.KEYCODE_MEDIA_PREVIOUS: return "MediaTrackPrevious";
+            case KeyEvent.KEYCODE_CHANNEL_UP: return "PageUp";
+            case KeyEvent.KEYCODE_CHANNEL_DOWN: return "PageDown";
             default: return null;
         }
     }
